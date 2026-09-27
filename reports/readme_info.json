@@ -1,0 +1,95 @@
+{
+  "project_name": "DetectRepeats MCP",
+  "description": "MCP tool for structural repeat detection (tandem and interspersed) in DNA/RNA/protein sequences, wrapping DECIPHER::DetectRepeats() from the R/Bioconductor DECIPHER package.",
+  "tools": [
+    {
+      "name": "detect_tandem_repeats",
+      "type": "sync",
+      "description": "Detect contiguous approximate repeats (e.g. CAG expansion) via DetectRepeats(type=\"tandem\")",
+      "example_prompt": "Use detect_tandem_repeats with input_file @examples/data/Human_huntingtin_cds.fas"
+    },
+    {
+      "name": "detect_interspersed_repeats",
+      "type": "sync",
+      "description": "Detect dispersed repeats on same/opposite strand via FindSynteny + DetectRepeats(type=\"interspersed\")",
+      "example_prompt": "Use detect_interspersed_repeats with input_file @examples/data/yeast_chr1.fasta"
+    },
+    {
+      "name": "compare_repeat_accuracy_settings",
+      "type": "sync",
+      "description": "Run tandem detection under 4 configurations to compare useEmpirical/correctBackground/accuracy settings",
+      "example_prompt": "Use compare_repeat_accuracy_settings with input_file @examples/data/Human_huntingtin_cds.fas"
+    },
+    {
+      "name": "submit_batch_repeat_detection",
+      "type": "submit",
+      "description": "Scan multiple FASTA files for tandem or interspersed repeats in one background job",
+      "example_prompt": "Submit batch_repeat_detection for [@examples/data/Human_huntingtin_cds.fas, @examples/data/yeast_chr1.fasta]"
+    },
+    {
+      "name": "get_job_status",
+      "type": "job-management",
+      "description": "Check job progress",
+      "example_prompt": "Use get_job_status with job_id \"<job_id>\""
+    },
+    {
+      "name": "get_job_result",
+      "type": "job-management",
+      "description": "Get results of a completed job",
+      "example_prompt": "Use get_job_result with job_id \"<job_id>\""
+    },
+    {
+      "name": "get_job_log",
+      "type": "job-management",
+      "description": "View execution logs for a job",
+      "example_prompt": "Use get_job_log with job_id \"<job_id>\" and tail 100"
+    },
+    {
+      "name": "cancel_job",
+      "type": "job-management",
+      "description": "Cancel a running job",
+      "example_prompt": "Use cancel_job with job_id \"<job_id>\""
+    },
+    {
+      "name": "list_jobs",
+      "type": "job-management",
+      "description": "List all submitted jobs, optionally filtered by status",
+      "example_prompt": "Use list_jobs"
+    }
+  ],
+  "scripts": [
+    {
+      "name": "examples/use_case_1_tandem_repeat_detection.py",
+      "description": "CLI wrapper around scripts/detect_tandem_repeats.R; detects tandem repeats in a FASTA file",
+      "example_command": "python examples/use_case_1_tandem_repeat_detection.py --input examples/data/Human_huntingtin_cds.fas --output tandem_repeats.csv"
+    },
+    {
+      "name": "examples/use_case_2_interspersed_repeat_detection.py",
+      "description": "CLI wrapper around scripts/detect_interspersed_repeats.R; detects interspersed repeats via synteny",
+      "example_command": "python examples/use_case_2_interspersed_repeat_detection.py --input examples/data/yeast_chr1.fasta --output interspersed_repeats.csv"
+    },
+    {
+      "name": "examples/use_case_3_empirical_accuracy_tuning.py",
+      "description": "CLI wrapper around scripts/detect_repeats_accuracy_tuning.R; compares 4 DetectRepeats accuracy configurations",
+      "example_command": "python examples/use_case_3_empirical_accuracy_tuning.py --input examples/data/Human_huntingtin_cds.fas --output accuracy_comparison.csv"
+    },
+    {
+      "name": "scripts/batch_detect_repeats.py",
+      "description": "Batch driver invoked by submit_batch_repeat_detection; runs the R workers across multiple input files and aggregates results",
+      "example_command": "(invoked internally by the MCP job manager, not run directly)"
+    }
+  ],
+  "demo_data": [
+    {
+      "file": "examples/data/Human_huntingtin_cds.fas",
+      "description": "Human huntingtin CDS containing the canonical CAG/glutamine tandem repeat",
+      "used_by": ["detect_tandem_repeats", "compare_repeat_accuracy_settings", "use_case_1_tandem_repeat_detection.py", "use_case_3_empirical_accuracy_tuning.py"]
+    },
+    {
+      "file": "examples/data/yeast_chr1.fasta",
+      "description": "Yeast chromosome 1 (230,208 bp), exported from DECIPHER's bundled yeastSEQCHR1 dataset",
+      "used_by": ["detect_interspersed_repeats", "use_case_2_interspersed_repeat_detection.py"]
+    }
+  ],
+  "configs": []
+}
