@@ -39,7 +39,7 @@ terms and onto `DetectRepeats`'s own documented parameters.
 
 **Example Usage:**
 ```bash
-python examples/use_case_1_tandem_repeat_detection.py \
+./env/bin/python examples/use_case_1_tandem_repeat_detection.py \
   --input examples/data/Human_huntingtin_cds.fas --output tandem_repeats.csv
 ```
 **Verified result**: 1 tandem repeat region found, positions 53–181, 14 copies, Score ≈ 50.20 — matches the documented example exactly.
@@ -70,7 +70,7 @@ python examples/use_case_1_tandem_repeat_detection.py \
 
 **Example Usage:**
 ```bash
-python examples/use_case_2_interspersed_repeat_detection.py \
+./env/bin/python examples/use_case_2_interspersed_repeat_detection.py \
   --input examples/data/yeast_chr1.fasta --output interspersed_repeats.csv
 ```
 **Verified result**: 6 interspersed repeat pairs found (scores ranging ≈ 34.7–6604.5), including a large same-strand pair (12,908–25,389 vs 206,649–219,315, score ≈ 6604.5).
@@ -101,7 +101,7 @@ python examples/use_case_2_interspersed_repeat_detection.py \
 
 **Example Usage:**
 ```bash
-python examples/use_case_3_empirical_accuracy_tuning.py \
+./env/bin/python examples/use_case_3_empirical_accuracy_tuning.py \
   --input examples/data/Human_huntingtin_cds.fas --output accuracy_comparison.csv
 ```
 **Verified result** (huntingtin CDS tandem repeat, same region as UC-001):

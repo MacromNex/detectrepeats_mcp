@@ -18,7 +18,7 @@ run in the ./env_r environment (R + Bioconductor), since DetectRepeats is
 an R/Bioconductor function (DECIPHER package), not a Python library.
 
 Example:
-    python examples/use_case_3_empirical_accuracy_tuning.py \\
+    ./env/bin/python examples/use_case_3_empirical_accuracy_tuning.py \\
         --input examples/data/Human_huntingtin_cds.fas \\
         --output results_accuracy_comparison.csv
 """

@@ -3,7 +3,7 @@
 interspersed repeats and writes an aggregated JSON summary.
 
 Invoked by the MCP job manager (src/jobs/manager.py) as:
-    python batch_detect_repeats.py --inputs f1.fasta,f2.fasta --type tandem \\
+    ./env/bin/python scripts/batch_detect_repeats.py --inputs f1.fasta,f2.fasta --type tandem \\
         --min_score 8 --output <job_dir>/output.json
 """
 import argparse

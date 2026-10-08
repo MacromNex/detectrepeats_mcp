@@ -99,9 +99,9 @@ huntingtin CDS, corresponding to the CAG/glutamine repeat.
 
 | Script | Description | Example Command |
 |--------|-------------|-----------------|
-| `examples/use_case_1_tandem_repeat_detection.py` | Detect tandem (contiguous) repeats in a DNA sequence | `python examples/use_case_1_tandem_repeat_detection.py --input examples/data/Human_huntingtin_cds.fas` |
-| `examples/use_case_2_interspersed_repeat_detection.py` | Detect interspersed (dispersed) repeats via synteny | `python examples/use_case_2_interspersed_repeat_detection.py --input examples/data/yeast_chr1.fasta` |
-| `examples/use_case_3_empirical_accuracy_tuning.py` | Compare `useEmpirical` / `correctBackground` / search-accuracy settings | `python examples/use_case_3_empirical_accuracy_tuning.py --input examples/data/Human_huntingtin_cds.fas` |
+| `examples/use_case_1_tandem_repeat_detection.py` | Detect tandem (contiguous) repeats in a DNA sequence | `./env/bin/python examples/use_case_1_tandem_repeat_detection.py --input examples/data/Human_huntingtin_cds.fas` |
+| `examples/use_case_2_interspersed_repeat_detection.py` | Detect interspersed (dispersed) repeats via synteny | `./env/bin/python examples/use_case_2_interspersed_repeat_detection.py --input examples/data/yeast_chr1.fasta` |
+| `examples/use_case_3_empirical_accuracy_tuning.py` | Compare `useEmpirical` / `correctBackground` / search-accuracy settings | `./env/bin/python examples/use_case_3_empirical_accuracy_tuning.py --input examples/data/Human_huntingtin_cds.fas` |
 
 Each Python script is a thin CLI wrapper (argument parsing + subprocess
 call) around a same-named R worker script in `scripts/`, which does the
@@ -121,7 +121,7 @@ actual `DetectRepeats()` call using `./env_r/bin/Rscript`.
 **Using Script:**
 ```bash
 ./env_r/bin/Rscript --version  # sanity check env_r is set up, then:
-python examples/use_case_1_tandem_repeat_detection.py \
+./env/bin/python examples/use_case_1_tandem_repeat_detection.py \
   --input examples/data/Human_huntingtin_cds.fas --output tandem_repeats.csv
 ```
 
@@ -138,7 +138,7 @@ Use detect_tandem_repeats with input_file @examples/data/Human_huntingtin_cds.fa
 
 **Using Script:**
 ```bash
-python examples/use_case_2_interspersed_repeat_detection.py \
+./env/bin/python examples/use_case_2_interspersed_repeat_detection.py \
   --input examples/data/yeast_chr1.fasta --output interspersed_repeats.csv
 ```
 
@@ -155,7 +155,7 @@ Use detect_interspersed_repeats with input_file @examples/data/yeast_chr1.fasta
 
 **Using Script:**
 ```bash
-python examples/use_case_3_empirical_accuracy_tuning.py \
+./env/bin/python examples/use_case_3_empirical_accuracy_tuning.py \
   --input examples/data/Human_huntingtin_cds.fas --output accuracy_comparison.csv
 ```
 

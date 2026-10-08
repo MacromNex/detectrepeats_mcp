@@ -13,7 +13,7 @@ run in the ./env_r environment (R + Bioconductor), since DetectRepeats is
 an R/Bioconductor function (DECIPHER package), not a Python library.
 
 Example:
-    python examples/use_case_2_interspersed_repeat_detection.py \\
+    ./env/bin/python examples/use_case_2_interspersed_repeat_detection.py \\
         --input examples/data/yeast_chr1.fasta \\
         --output results_interspersed.csv
 """

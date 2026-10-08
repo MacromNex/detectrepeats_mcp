@@ -1,6 +1,7 @@
 """Job management for long-running tasks."""
 
 import os
+import sys
 import uuid
 import json
 import subprocess
@@ -81,7 +82,7 @@ class JobManager:
             cancelled_externally = False
             try:
                 # Build command
-                cmd = ["python", script_path]
+                cmd = [sys.executable, script_path]
                 for key, value in args.items():
                     if value is not None:
                         cmd.extend([f"--{key}", str(value)])

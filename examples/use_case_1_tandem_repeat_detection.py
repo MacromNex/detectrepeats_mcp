@@ -13,7 +13,7 @@ since the underlying DetectRepeats tool is an R/Bioconductor function
 ./env_r environment (R + Bioconductor), not the main ./env (Python/fastmcp).
 
 Example:
-    python examples/use_case_1_tandem_repeat_detection.py \\
+    ./env/bin/python examples/use_case_1_tandem_repeat_detection.py \\
         --input examples/data/Human_huntingtin_cds.fas \\
         --output results_tandem.csv
 """
