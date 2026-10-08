@@ -42,10 +42,13 @@ echo "Command: mamba install -p ./env_r -c conda-forge c-compiler make -y"
 mamba install -p ./env_r -c conda-forge c-compiler make -y
 
 echo ""
-echo "[Step 6/6] Running setup command..."
-echo "Command: ./env_r/bin/R CMD INSTALL repo/DECIPHER"
+echo "[Step 6/6] Cloning DECIPHER source and building it..."
+echo "Command: git clone --depth 1 https://git.bioconductor.org/packages/DECIPHER repo/DECIPHER"
+echo "Command: mamba run -p ./env_r R CMD INSTALL repo/DECIPHER"
 
-./env_r/bin/R CMD INSTALL repo/DECIPHER
+mkdir -p repo
+[ -d repo/DECIPHER ] || git clone --depth 1 https://git.bioconductor.org/packages/DECIPHER repo/DECIPHER
+mamba run -p ./env_r R CMD INSTALL repo/DECIPHER
 
 echo ""
 echo "=========================================="

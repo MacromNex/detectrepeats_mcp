@@ -63,8 +63,11 @@ mamba create -p ./env_r -c conda-forge -c bioconda \
 # Step 3: C compiler toolchain, needed to compile DECIPHER's src/*.c
 mamba install -p ./env_r -c conda-forge c-compiler make -y
 
-# Step 4: Build DECIPHER itself from the cloned repository source
-./env_r/bin/R CMD INSTALL repo/DECIPHER
+# Step 4: Clone DECIPHER source (R/Bioconductor) and build it.
+# `mamba run` puts ./env_r/bin on PATH so the conda compiler wrapper is found.
+mkdir -p repo
+git clone --depth 1 https://git.bioconductor.org/packages/DECIPHER repo/DECIPHER
+mamba run -p ./env_r R CMD INSTALL repo/DECIPHER
 ```
 
 Or simply run:
@@ -75,11 +78,31 @@ bash quick_setup.sh
 
 ### Workaround needed
 
-`R CMD INSTALL repo/DECIPHER` initially failed with
-`x86_64-conda-linux-gnu-cc: command not found` because the bare
-`r-base`/Bioconductor environment does not include a compiler. Installing
-`c-compiler` and `make` from conda-forge into `./env_r` (Step 3 above)
-resolved it.
+Two things are needed to build DECIPHER from source:
+
+1. **A compiler.** `R CMD INSTALL repo/DECIPHER` fails with
+   `x86_64-conda-linux-gnu-cc: command not found` because the bare
+   `r-base`/Bioconductor environment does not include a compiler.
+   Installing `c-compiler` and `make` from conda-forge into `./env_r`
+   (Step 3 above) provides it.
+2. **The R environment on `PATH`.** The conda compiler wrapper
+   (`x86_64-conda-linux-gnu-cc`) lives in `./env_r/bin`. Calling
+   `./env_r/bin/R CMD INSTALL ...` directly does **not** put `./env_r/bin`
+   on `PATH`, so the build still fails. Use
+   `mamba run -p ./env_r R CMD INSTALL ...` (as in Step 4) or activate the
+   environment first.
+
+The `repo/DECIPHER` source must be cloned before building (Step 4 above);
+`bash quick_setup.sh` performs this clone as well.
+
+3. **The `GenomeInfoDbData` data package.** The
+   `bioconductor-genomeinfodbdata` conda package ships an empty placeholder and
+   downloads the real data from bioconductor.org in its post-link script. On a
+   slow or unstable connection that download can be interrupted, leaving
+   `library(DECIPHER)` failing with `there is no package called
+   'GenomeInfoDbData'`. Re-install the package (with the environment active)
+   until the data package installs cleanly, and verify with
+   `./env_r/bin/Rscript -e 'requireNamespace("GenomeInfoDbData")'`.
 
 ### Verifying the install
 
