@@ -1,7 +1,7 @@
 # DetectRepeats MCP — Test Prompts
 
 Manual test prompts for exercising `DetectRepeats-MCP-Server` from Claude Code
-or Gemini CLI. Paths are relative to `tool-mcps/detectrepeats_mcp/`.
+or Gemini CLI. Paths are relative to the repository root (`detectrepeats_mcp/`).
 
 ## Tool Discovery
 

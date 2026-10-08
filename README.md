@@ -48,7 +48,7 @@ thoroughness for accuracy.
 The following commands were tested and verified to work:
 
 ```bash
-cd tool-mcps/detectrepeats_mcp
+cd detectrepeats_mcp
 
 # Step 1: Main MCP environment (Python 3.10)
 mamba create -p ./env python=3.10 pip -y
@@ -219,7 +219,7 @@ See `reports/step6_mcp_tools.md` for full parameter details and examples.
 ### Installing in Claude Code
 
 ```bash
-cd tool-mcps/detectrepeats_mcp
+cd detectrepeats_mcp
 claude mcp add DetectRepeats-MCP-Server -- $(pwd)/env/bin/python $(pwd)/src/server.py
 
 # Verify
