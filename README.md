@@ -188,8 +188,9 @@ Then check the job status and get the result once completed.
 ## MCP Server
 
 ```bash
-# With fastmcp CLI
-./env/bin/fastmcp dev src/server.py
+# With fastmcp CLI (FastMCP 4.x)
+./env/bin/fastmcp run src/server.py              # launch the server (stdio)
+./env/bin/fastmcp dev inspector src/server.py    # launch with MCP Inspector
 
 # Or directly
 ./env/bin/python src/server.py
@@ -249,8 +250,8 @@ See `reports/step7_integration.md` for the full integration test results and `te
 
 ## Installed Packages
 
-Key packages installed in `./env` (Python 3.10.21):
-- fastmcp==4.0.10
+Key packages installed in `./env` (Python 3.10):
+- fastmcp (unpinned; 4.0.11 in the verified environment)
 - loguru, click, pandas, numpy, tqdm, biopython
 
 Key packages in `./env_r` (R 4.3.3):
