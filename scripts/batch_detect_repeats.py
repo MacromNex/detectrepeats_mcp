@@ -61,10 +61,30 @@ def main():
         except Exception as e:
             batch_results.append({"input_file": str(input_path), "success": False, "error": str(e)})
 
-    with open(output_path, "w") as f:
-        json.dump({"batch_results": batch_results, "total_files": len(batch_results)}, f, indent=2)
+    succeeded = sum(1 for r in batch_results if r["success"])
+    failed = len(batch_results) - succeeded
+    if failed == 0:
+        overall = "ok"
+    elif succeeded == 0:
+        overall = "all_failed"
+    else:
+        overall = "partial_failure"
 
-    print(f"Processed {len(batch_results)} file(s). Summary written to {output_path}")
+    with open(output_path, "w") as f:
+        json.dump({
+            "status": overall,
+            "num_succeeded": succeeded,
+            "num_failed": failed,
+            "batch_results": batch_results,
+            "total_files": len(batch_results),
+        }, f, indent=2)
+
+    print(f"Processed {len(batch_results)} file(s): {succeeded} succeeded, {failed} failed. Summary written to {output_path}")
+    if succeeded == 0:
+        # R17: an all-failed run must not exit 0, otherwise the job manager marks
+        # the job COMPLETED and get_job_result reports success for a total failure.
+        print(f"error: all {len(batch_results)} input file(s) failed", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
