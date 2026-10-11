@@ -45,9 +45,14 @@ def main():
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
+    input_files = [p.strip() for p in args.inputs.split(",") if p.strip()]
+    if not input_files:
+        print("error: no input files provided (--inputs must list at least one FASTA path)", file=sys.stderr)
+        sys.exit(2)
+
     batch_results = []
-    for input_file in args.inputs.split(","):
-        input_path = Path(input_file.strip())
+    for input_file in input_files:
+        input_path = Path(input_file)
         csv_path = output_path.parent / f"{input_path.stem}_{args.type}.csv"
         try:
             repeats = run_detect_repeats(input_path, args.type, args.min_score, csv_path)

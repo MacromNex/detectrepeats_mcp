@@ -107,7 +107,7 @@ Use compare_repeat_accuracy_settings with input_file "examples/data/Human_huntin
 **Parameters:**
 | Name | Type | Required | Default | Description |
 |------|------|----------|---------|--------------|
-| input_files | List[str] | Yes | - | List of input FASTA file paths |
+| input_files | List[str] | Yes | - | List of input FASTA file paths (at least one) |
 | repeat_type | str | No | "tandem" | "tandem" or "interspersed" |
 | min_score | float | No | 8 | Minimum repeat score to report |
 | job_name | str | No | auto | Custom job name |

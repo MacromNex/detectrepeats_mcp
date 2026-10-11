@@ -235,7 +235,8 @@ def submit_batch_repeat_detection(
     the aggregated results.
 
     Args:
-        input_files: List of input FASTA file paths to scan
+        input_files: List of input FASTA file paths to scan (at least one required;
+            an empty list is rejected)
         repeat_type: Repeat type to detect: "tandem" or "interspersed" (default: "tandem")
         min_score: Minimum repeat score to report (default: 8)
         job_name: Optional name for the job (for easier tracking)
@@ -246,12 +247,18 @@ def submit_batch_repeat_detection(
         - get_job_result(job_id) to get results when completed
         - get_job_log(job_id) to see execution logs
     """
+    if not input_files or not [f for f in input_files if str(f).strip()]:
+        return {
+            "status": "error",
+            "error": "input_files must contain at least one FASTA file path"
+        }
+
     script_path = str(SCRIPTS_DIR / "batch_detect_repeats.py")
 
     return job_manager.submit_job(
         script_path=script_path,
         args={
-            "inputs": ",".join(input_files),
+            "inputs": ",".join(str(f) for f in input_files),
             "type": repeat_type,
             "min_score": min_score
         },
