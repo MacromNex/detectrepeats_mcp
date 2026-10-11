@@ -330,3 +330,11 @@ Key packages in `./env_r` (R 4.3.3):
 - `DetectRepeats` accepts `AAStringSet`, `DNAStringSet`, or `RNAStringSet`
   input. Only `type="tandem"` is supported for protein sequences;
   `"interspersed"`/`"both"` require nucleotide input (uses `FindSynteny`).
+- The MCP tools detect the molecule type from the residues instead of assuming
+  DNA: nucleotide input (DNA, or RNA with `U` treated as `T`) is analysed as
+  DNA, and protein input is accepted by `detect_tandem_repeats` and
+  `compare_repeat_accuracy_settings` (tandem only). `detect_interspersed_repeats`
+  requires nucleotide input and returns an error for protein sequences.
+  Inputs that are neither valid nucleotide nor valid amino-acid sequences,
+  empty FASTA files, and non-FASTA files all return a structured error rather
+  than a silently truncated result.
