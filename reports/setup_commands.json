@@ -5,6 +5,8 @@
     "./env/bin/pip install --force-reinstall --no-cache-dir fastmcp",
     "mamba create -p ./env_r -c conda-forge -c bioconda r-base=4.3 bioconductor-biostrings bioconductor-s4vectors bioconductor-iranges bioconductor-xvector r-dbi r-rsqlite r-matrix -y",
     "mamba install -p ./env_r -c conda-forge c-compiler make -y",
-    "./env_r/bin/R CMD INSTALL repo/DECIPHER"
+    "mkdir -p repo",
+    "git clone --depth 1 https://git.bioconductor.org/packages/DECIPHER repo/DECIPHER",
+    "mamba run -p ./env_r R CMD INSTALL repo/DECIPHER"
   ]
 }

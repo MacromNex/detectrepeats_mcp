@@ -53,9 +53,10 @@ Bioconductor/CRAN runtime deps (installed via `mamba create -c conda-forge -c bi
 Build-time only (not needed at runtime, but required to compile DECIPHER's `src/*.c`):
 - c-compiler, make (conda-forge meta-package pulling in gcc 15.3.0 toolchain)
 
-Then DECIPHER itself was compiled from the cloned source:
+Then DECIPHER itself was compiled from the cloned source (`mamba run` puts
+`./env_r/bin` on `PATH`, which is required to find the conda compiler wrapper):
 ```
-./env_r/bin/R CMD INSTALL repo/DECIPHER
+mamba run -p ./env_r R CMD INSTALL repo/DECIPHER
 ```
 
 ## Activation Commands
@@ -87,8 +88,13 @@ compiler. Fix:
 ```bash
 mamba install -p ./env_r -c conda-forge c-compiler make -y
 ```
-After installing the compiler toolchain, `R CMD INSTALL repo/DECIPHER`
-completed successfully (`* DONE (DECIPHER)`).
+The conda compiler wrapper (`x86_64-conda-linux-gnu-cc`) also lives in
+`./env_r/bin`, so the build must run with that directory on `PATH`. Use
+`mamba run -p ./env_r R CMD INSTALL repo/DECIPHER` (or activate `./env_r`
+first); calling `./env_r/bin/R CMD INSTALL ...` directly still fails with
+`x86_64-conda-linux-gnu-cc: command not found`. After installing the compiler
+toolchain and running the build via `mamba run`, it completed successfully
+(`* DONE (DECIPHER)`).
 
 ## Notes
 
