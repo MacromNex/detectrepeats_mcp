@@ -1,0 +1,24 @@
+{
+  "mcp_name": "detectrepeats_mcp",
+  "image": "detectrepeats_mcp:latest",
+  "docker_volumes": [],
+  "image_size": "~2.1 GB",
+  "gpu": false,
+  "docker_args": [],
+  "weights_baked": [],
+  "smoke_test": {
+    "initialize": "pass",
+    "tools_list": 9,
+    "sync_call": {
+      "tool": "detect_tandem_repeats",
+      "result": "pass",
+      "evidence": "s1: 1 tandem repeat, 7 copies, score 21.54 (DECIPHER df8cf14)"
+    },
+    "async_job": {
+      "tool": "submit_batch_repeat_detection",
+      "result": "pass"
+    }
+  },
+  "known_issues": [],
+  "status": "success"
+}
